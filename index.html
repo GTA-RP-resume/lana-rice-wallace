@@ -174,10 +174,13 @@ body[data-mode=single] .front .page { border-radius: 3px; box-shadow: inset 10px
 .toc h2 { text-align: center; font-weight: normal; font-size: 1.55em; letter-spacing: .12em; margin: 0 0 .3em; }
 .toc .orn { margin-bottom: 1.4em; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
-.toc a { display: flex; align-items: baseline; gap: .5em; padding: .42em 0; color: inherit; text-decoration: none; }
-.toc a:hover .toc-name { color: var(--accent); }
-.toc-label { flex: none; font-size: .66em; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); min-width: 6.5em; }
-.toc-name { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Une ligne par section : « Épisode 1 » (niveau principal) puis le titre, plus petit, à côté …… page.
+   Le sommaire continue sur d'autres pages s'il y a beaucoup d'épisodes (book.js). */
+.page.toc.toc-more { padding-top: 10%; }
+.toc a { display: flex; align-items: baseline; gap: .55em; padding: .34em 0; color: inherit; text-decoration: none; }
+.toc a:hover .toc-label, .toc a:hover .toc-name { color: var(--accent); }
+.toc-label { flex: none; font-size: 1em; font-variant: small-caps; letter-spacing: .06em; color: var(--accent); white-space: nowrap; }
+.toc-name { flex: 0 1 auto; min-width: 0; font-size: .84em; font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .toc-dots { flex: 1; min-width: 1em; border-bottom: 1px dotted var(--muted); transform: translateY(-.3em); }
 .toc-num { flex: none; color: var(--muted); }
 
@@ -292,14 +295,14 @@ html:not(.js) .nojs-head .author { display: block; }
 
 /* ---------- Page des personnages (cast.py) : médaillon photo, nom, surnom, lien ---------- */
 .cast-head { margin: 1.2em 0 .4em; }
-.cast-hero { text-align: center; margin: .3em 0 .6em; }
+.cast-hero { text-align: center; margin: .1em 0 .3em; }
 .cast-hero-name { font-style: italic; color: var(--accent); font-size: 1.1em; }
 .cast-ph {
-  display: block; width: 4.4em; height: 4.4em; margin: 0 auto .35em; border-radius: 50%; overflow: hidden;
+  display: block; width: 4em; height: 4em; margin: 0 auto .3em; border-radius: 50%; overflow: hidden;
   border: 2px solid #fdfbf6; box-shadow: 0 0 0 1.5px var(--accent), 0 .15em .45em rgba(30, 50, 80, .22);
   background: #e4ecf5;
 }
-.cast-ph.big { width: 6.6em; height: 6.6em; }
+.cast-ph.big { width: 5.6em; height: 5.6em; }
 .cast-ph img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: center; }
 .cast-ph.empty {
   background: #e4ecf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='17' fill='%23b9cbe0'/%3E%3Cpath d='M18 96c3-22 17-32 32-32s29 10 32 32z' fill='%23b9cbe0'/%3E%3C/svg%3E") center / cover no-repeat;
@@ -308,12 +311,13 @@ html:not(.js) .nojs-head .author { display: block; }
   display: flex; align-items: center; gap: .8em; text-align: center; margin: .9em 0 .7em;
   font-size: 1em; font-weight: normal; letter-spacing: .08em;
 }
+.body h3.cast-grp.suite { font-size: .9em; }
 .body h3.cast-grp::before, .body h3.cast-grp::after { content: ""; flex: 1; border-top: 1px solid currentColor; opacity: .25; }
-.cast-card { display: inline-block; vertical-align: top; width: 25%; padding: 0 .2em .9em; text-align: center; }
+.cast-card { display: inline-block; vertical-align: top; width: 25%; padding: 0 .25em .55em; text-align: center; }
 body[data-mode=single] .cast-card { width: 33.33%; }
-.cast-name { display: block; font-weight: bold; font-size: .86em; line-height: 1.2; }
-.cast-alias { display: block; font-style: italic; font-size: .76em; color: var(--muted); }
-.cast-role { display: block; margin-top: .15em; font-size: .62em; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.cast-name { display: block; font-weight: bold; font-size: .8em; line-height: 1.15; }
+.cast-alias { display: block; font-style: italic; font-size: .72em; line-height: 1.2; color: var(--muted); }
+.cast-role { display: block; margin-top: .1em; font-size: .58em; line-height: 1.3; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .cast-card.gone .cast-ph img { filter: grayscale(1); opacity: .65; }
 .cast-card.gone .cast-ph { box-shadow: 0 0 0 1.5px var(--muted); }
 .cast-card.gone .cast-role { color: var(--muted); }
@@ -336,31 +340,48 @@ body.theme-lana { --emblem: url("data:image/webp;base64,UklGRgA7AgBXRUJQVlA4WAoA
   <button id="toc-btn" type="button" title="Sommaire">☰</button>
 </nav>
 <template id="tpl-cover"><div class="author">Nemesia_8</div><h1>Lana Rice Wallace</h1><div class="sub">Saison 2</div><div class="orn">❦</div><div class="open-hint">Cliquer pour ouvrir</div></template>
-<template id="tpl-title"><div class="kicker">Résumés des lives</div><h1>Lana Rice Wallace</h1><div class="sub">Saison 2</div><div class="orn">❦</div><div class="count">4 épisodes</div><div class="credits"><div class="credit">D’après les lives de <span class="who">Nemesia_8</span></div><div class="credit">Récits écrits par <span class="signature">Nairolf_10</span></div></div></template>
-<template id="tpl-back"><div class="orn">❦</div><div class="count">4 épisodes</div><div class="back-sign">Nairolf_10</div></template>
+<template id="tpl-title"><div class="kicker">Résumés des lives</div><h1>Lana Rice Wallace</h1><div class="sub">Saison 2</div><div class="orn">❦</div><div class="count">7 épisodes</div><div class="credits"><div class="credit">D’après les lives de <span class="who">Nemesia_8</span></div><div class="credit">Récits écrits par <span class="signature">Nairolf_10</span></div></div></template>
+<template id="tpl-back"><div class="orn">❦</div><div class="count">7 épisodes</div><div class="back-sign">Nairolf_10</div></template>
 <div id="src" class="body" hidden>
 <header class="nojs-head"><div class="author">Nemesia_8</div><h1>Lana Rice Wallace</h1><div class="sub">Saison 2</div><div class="orn">❦</div><div class="credits"><div class="credit">D’après les lives de <span class="who">Nemesia_8</span></div><div class="credit">Récits écrits par <span class="signature">Nairolf_10</span></div></div></header>
 <section class="src-episode" data-label="" data-name="Les personnages" data-running="Les personnages">
 <header class="ep-head cast-head"><div class="ep-kicker">Avant de commencer</div></header>
 <div class="cast-hero"><span class="cast-ph big"><img src="images/personnage_lana-rice-wallace_a3d115083b9f.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><div class="cast-hero-name">Lana Rice Wallace</div></div>
 <h3 class="cast-grp">Famille</h3>
-<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_8196a268c7b6.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Nyx</span><span class="cast-alias">« Nahée »</span><span class="cast-role">Cousine</span></div>
-<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_d494a371a80c.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Brasko</span><span class="cast-alias">« Désiré »</span><span class="cast-role">Cousin</span></div>
-<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_569c753d5568.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Tata</span><span class="cast-role">Tante</span></div>
-<h3 class="cast-grp">La bande</h3>
-<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_a4ad453d5803.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Juss</span><span class="cast-role">Meilleur ami</span></div>
-<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_2ac1beeeb613.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Junior</span><span class="cast-role">La bande</span></div>
-<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_9f262eb717bd.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Ash</span><span class="cast-role">Complice</span></div>
-<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">D-Trip</span><span class="cast-role">La bande</span></div>
-<h3 class="cast-grp">Alliés</h3>
-<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_f372db9635e0.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Lucia</span><span class="cast-role">Amie</span></div>
-<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Matt Fox</span><span class="cast-role">Avocat</span></div>
-<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Dr Léonard</span><span class="cast-role">Médecin</span></div>
-<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Kofi</span><span class="cast-role">Prétendant</span></div>
-<h3 class="cast-grp">Rivaux</h3>
-<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">La policière du Nord</span><span class="cast-role">Cible</span></div>
-<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Amira</span><span class="cast-role">Ennemie</span></div>
-<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Sweetie</span><span class="cast-role">Rivale</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_8196a268c7b6.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Nahee Rice Wallace</span><span class="cast-alias">« Nyx »</span><span class="cast-role">Cousine</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_d494a371a80c.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Désirée Rice Wallace</span><span class="cast-alias">« Brasko »</span><span class="cast-role">Cousin</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_569c753d5568.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Leona Velez</span><span class="cast-role">Tante</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_e5a9f889dfc8.jpg" alt="" style="object-position:50% 40%;transform:scale(2.05)" loading="lazy"></span><span class="cast-name">Selena Black</span><span class="cast-role">Soeur adoptée</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Kentrell Rice Wallace</span><span class="cast-alias">« Dousky »</span><span class="cast-role">Cousin</span></div>
+<h3 class="cast-grp">Les petits</h3>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_a4ad453d5803.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Juss Carter</span><span class="cast-role">Meilleur ami</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_2ac1beeeb613.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Junior Price</span><span class="cast-role">Meilleur pote Brasko</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_9f262eb717bd.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Ash Whitlock</span><span class="cast-role">Crush</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">D-Tripp Damarion Becker</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Tickey Carter</span></div>
+<h3 class="cast-grp">Les Grands</h3>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Jawari Phileas</span><span class="cast-alias">« Ja »</span><span class="cast-role">Le big</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Leeroy Mitchell</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Javon Becker</span><span class="cast-alias">« Jay »</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Marlo Ward</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Mamba Akan</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Malik Carter</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Omar Banks</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Graham Charleton</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Hitch</span></div>
+<h3 class="cast-grp">Amis</h3>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_f372db9635e0.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Lucia Navarro</span><span class="cast-alias">« Luz »</span><span class="cast-role">Amie d&#x27;enfance</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Kofi Crawford</span><span class="cast-role">Avocat</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Keon Crawford</span><span class="cast-role">Avocat</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Wei</span><span class="cast-role">Médecin</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Amara Prince</span><span class="cast-role">Meilleure amie de la maman de Lana</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_c4e5d78696cc.jpg" alt="" style="object-position:65% 46%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Everly Valera</span><span class="cast-role">Amie/Opps</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Maxim Ozevera</span><span class="cast-role">Mécano</span></div>
+<h3 class="cast-grp">Opps</h3>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Sweetie Meron Mehari</span></div>
+<div class="cast-card"><span class="cast-ph empty"></span><span class="cast-name">Love</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_213deba91e95.jpg" alt="" style="object-position:46% 47%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Kyoko Kurosawa</span><span class="cast-role">cousine de son ex qui a tué son père</span></div>
+<div class="cast-card"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_69ee89369a38.jpg" alt="" style="object-position:0% 65%;transform:scale(1.40)" loading="lazy"></span><span class="cast-name">Amira Vega</span><span class="cast-role">Secret</span></div>
 <h3 class="cast-grp">Ceux qui ne sont plus là</h3>
 <div class="cast-card gone"><span class="cast-ph"><img src="images/personnage_lana-rice-wallace_f82802a64fd4.jpg" alt="" style="object-position:50% 50%;transform:scale(1.00)" loading="lazy"></span><span class="cast-name">Pac</span><span class="cast-role">Ancien proche</span></div>
 <div class="cast-card gone"><span class="cast-ph empty"></span><span class="cast-name">Sa mère</span><span class="cast-role">Famille</span></div>
@@ -564,6 +585,152 @@ body.theme-lana { --emblem: url("data:image/webp;base64,UklGRgA7AgBXRUJQVlA4WAoA
 <figure><img src="images/v2948311704_054820_39704f_2.jpg" alt="Ash fouille le téléphone de Juss" loading="lazy" decoding="async"><figcaption>Ash fouille le téléphone de Juss</figcaption></figure>
 <div class="orn end">❦</div>
 </section>
+<section class="src-episode" data-label="Épisode 5" data-name="Lil&#x27; Kitty" data-running="Épisode 5 — Lil&#x27; Kitty">
+<header class="ep-head"><div class="ep-kicker">Épisode 5 · 04/12/2026</div><h2>Lil&#x27; Kitty</h2><div class="orn">❦</div></header>
+<h3><span class="time">00:00:00</span>Le capitaine pris en otage 🔪🚔</h3>
+<p class="lettrine">La journée démarre en pleine panique : le groupe est coincé face à la police et rien ne se passe comme prévu. Alors qu'un policier gradé s'apprête à les fouiller, l'un d'eux sort un couteau, plaque le capitaine au sol et le prend en otage, ce qui permet à tout le monde de s'éclipser. Le calme ne dure pas longtemps. Dans la voiture, une dispute éclate entre les jumeaux Nyx et Brasko au sujet d'un garçon que Nyx aurait dragué au Benny's. Le ton monte tellement que la situation dégénère et que le trajet se termine à l'hôpital. Mais l'attente devant l'hôpital n'en finit pas, si bien que Lana, incapable de rester sans rien faire, part de son côté.</p>
+<figure><img src="images/v2949324109_000413_277d57_0.jpg" alt="Le capitaine pris en otage au couteau" loading="lazy" decoding="async"><figcaption>Le capitaine pris en otage au couteau</figcaption></figure>
+<h3><span class="time">00:12:00</span>Lana se trouve un entrepôt 🏚️🔑</h3>
+<p class="first">Lana profite de ce moment seule pour régler un projet qui lui tient à cœur : trouver un entrepôt pour le groupe. Elle repère plusieurs emplacements, mais ils sont trop voyants ou n'ont pas de sortie de secours. Elle finit par appeler Dynasty et attend le loueur en fumant un joint et en postant sur Instapik. Elle repart avec un grand entrepôt et deux clés en poche, assez fière d'avoir géré l'affaire seule.</p>
+<figure class="tilt"><img src="images/v2949324109_002730_5855ac_0.jpg" alt="Lana loue un grand entrepôt" loading="lazy" decoding="async"><figcaption>Lana loue un grand entrepôt</figcaption></figure>
+<h3><span class="time">00:31:00</span>Planques, ragots et nourrices 🕵️‍♀️🗺️</h3>
+<p class="first">Lana retrouve ensuite Brasko et Junior, en tenue noire pour rester discrets. Le groupe cherche les nourrices de ses rivaux, ces cachettes où ils stockent leur marchandise, et échange des pistes : la Route 68 derrière le magasin de vêtements, le garage Morning Wood, une planque dénichée par Lana. Le temps de la route, ils parlent des 25 000 à 30 000 $ que rapportent les boostings, des voitures de rêve de chacun, et surtout de Love, qui a dormi à moitié nue sur le canapé de Tata. Une expédition dans le Nord leur permet seulement de croiser la voiture des Bloodlines. Lana, qui déteste le Nord, rentre de mauvaise humeur.</p>
+<figure><img src="images/v2949324109_004915_559328_1.jpg" alt="Repérage aux jumelles sur la Route 68" loading="lazy" decoding="async"><figcaption>Repérage aux jumelles sur la Route 68</figcaption></figure>
+<h3><span class="time">00:57:00</span>Solo et dyslexie 👜🏧</h3>
+<p class="first">Pendant que les autres partent faire leurs boostings, Lana décide de faire rentrer de l'argent seule. Elle vole quelques sacs puis tente de crocheter un distributeur, mais la mini-épreuve de coordination la fait craquer : elle échoue encore et encore et abandonne, vexée. Elle se console avec un appel plein de tendresse avec son « cousin d'amour » Brasko, où aucun des deux ne veut raccrocher en premier. Elle papote ensuite sur sa fatigue avec une vendeuse, avant qu'Ash ne l'appelle pour savoir ce qu'elle fait.</p>
+<figure class="tilt"><img src="images/v2949324109_005857_675fb1_1.jpg" alt="Lana échoue à crocheter l&#x27;ATM" loading="lazy" decoding="async"><figcaption>Lana échoue à crocheter l&#x27;ATM</figcaption></figure>
+<h3><span class="time">01:07:00</span>Le pied de biche maudit 🔧💥</h3>
+<p class="first">De retour avec le groupe, avec Juss coincé dans le coffre, Lana écoute une idée ambitieuse : braquer un commerce avec des otages. Après avoir hésité entre le Pawn Shop et le coiffeur, ils visent le bingo, avec une rançon à négocier entre 5 000 et 10 000 $. Il leur faut d'abord des voitures. Seulement, chaque pied de biche se casse au premier essai, si bien que le plan s'enlise avant même de commencer.</p>
+<figure><img src="images/v2949324109_011640_4c1442_0.jpg" alt="Le pied de biche se brise encore" loading="lazy" decoding="async"><figcaption>Le pied de biche se brise encore</figcaption></figure>
+<h3><span class="time">01:21:00</span>Sushis, bouchère et batterie vide 🚗🔋</h3>
+<p class="first">Lana et Ash réussissent finalement à voler une voiture électrique et se chamaillent sur la route : selon lui, elle « pleure au moins une fois par minute ». Ash ne peut pas s'empêcher de provoquer les policiers croisés, qu'il accuse de sentir les sushis, puis traite une policière de « bouchère ». La course-poursuite qui suit tourne à la double poursuite, avec plusieurs voitures cabossées au passage. Ils parviennent à s'en sortir, mais découvrent alors qu'une voiture électrique doit être rechargée. La batterie les lâche en pleine rue.</p>
+<figure class="tilt"><img src="images/v2949324109_012400_f10494_1.jpg" alt="Course-poursuite avec la « bouchère »" loading="lazy" decoding="async"><figcaption>Course-poursuite avec la « bouchère »</figcaption></figure>
+<h3><span class="time">01:29:00</span>À la chasse aux otages 🔍😩</h3>
+<p class="first">Le duo repart en quête d'otages pour le braquage, et Lana paie même l'essence d'Ash, qui n'a plus que 24 $ en poche. Ils sillonnent la ville pendant de longues minutes, mais les rues sont désertes, sans même un passant à prendre. Ils finissent par jeter l'éponge et se rabattre sur les ATM.</p>
+<figure><img src="images/v2949324109_013610_873028_2.jpg" alt="Patrouille dans les rues désertes" loading="lazy" decoding="async"><figcaption>Patrouille dans les rues désertes</figcaption></figure>
+<h3><span class="time">01:39:00</span>1003 $ pour risquer sa vie 🏧🚨</h3>
+<p class="first">Cette fois, le plan fonctionne : le groupe arrache un distributeur et s'enfuit avec, la police aux trousses. Lana compte les liasses dans la voiture pendant la course-poursuite, et le butin est maigre : 1 003 $. La fuite finit bloquée, et tout le monde préfère éviter le drame : « pour 1 000 $, on va pas mourir ». Ils parviennent tout de même à s'éclipser.</p>
+<figure class="tilt"><img src="images/v2949324109_014625_3901c6_0.jpg" alt="Lana compte les liasses en pleine fuite" loading="lazy" decoding="async"><figcaption>Lana compte les liasses en pleine fuite</figcaption></figure>
+<h3><span class="time">01:52:00</span>Lana rougit, Ash charme 😳📚</h3>
+<p class="first">Pendant qu'Ash fait réparer la voiture, Yami, la mécanicienne, discute avec eux, et Lana se met à rougir. Ash se moque d'elle, et elle répète en boucle qu'elle n'est « pas timide ». Lana tente ensuite un nouvel ATM au couteau, mais la police arrive : la fuite se termine à pied et à vélo, avec seulement 800 $ et trois chaînes en or. Sur le trajet du retour, Ash lui sort une réplique qui la fait craquer : elle serait « un livre d'enfant, car on peut s'imaginer une vie avec elle juste en regardant les images ».</p>
+<figure><img src="images/v2949324109_020420_647027_0.jpg" alt="Fuite à vélo après l&#x27;ATM" loading="lazy" decoding="async"><figcaption>Fuite à vélo après l&#x27;ATM</figcaption></figure>
+<h3><span class="time">02:08:00</span>Une Buffalo qui rôde 👀🖤</h3>
+<p class="first">De retour au quartier, une Buffalo grise et une Washington qui tournent dans le secteur inquiètent tout le monde. Le groupe soupçonne une équipe venue chercher les grands ou des otages. Ash va directement interpeller une voiture suspecte et désamorce les menaces d'un conducteur avec une pique : « le seul truc ténébreux, c'est tes vitres ». Les occupants restent mystérieux, mais rien de plus ne se passe.</p>
+<figure class="tilt"><img src="images/v2949324109_021820_b2b314_2.jpg" alt="Ash interpelle la voiture suspecte" loading="lazy" decoding="async"><figcaption>Ash interpelle la voiture suspecte</figcaption></figure>
+<h3><span class="time">02:20:00</span>Le camping familial vire au fiasco ⛺🚁</h3>
+<p class="first">Place au camping en famille organisé par Tata à Roxwood, prévu depuis longtemps. Mais il devient vite un « camping social » : Soto débarque et assure être fou amoureux de Nyx. La police arrive ensuite avec un hélicoptère, persuadée qu'une prise d'otages est en cours. Lana apprend alors que Soto est lui-même flic, et elle explose : pas question qu'un policier fréquente sa cousine, sauf s'il démissionne. Pour calmer les esprits, tout le monde part à la Casa Katrina.</p>
+<figure><img src="images/v2949324109_023315_65f3b1_0.jpg" alt="La police débarque au camping" loading="lazy" decoding="async"><figcaption>La police débarque au camping</figcaption></figure>
+<h3><span class="time">02:52:00</span>Strip club en famille 💃🐼</h3>
+<p class="first">Lana fait découvrir la Casa Katrina, le club où elle est community manager. Elle s'accroche à la barre pour « faire le panda », pendant que les whiskys s'enchaînent et que Douski passe visiblement la meilleure soirée de sa vie. Elle croise aussi Kofi et Kéon, deux avocats du cabinet Clark. Mais le flic revient danser avec Nyx, et Tata en ressort traumatisée par la soirée. Tout le monde retourne donc au camping.</p>
+<figure class="tilt"><img src="images/v2949324109_025436_6ad994_1.jpg" alt="Lana fait le panda sur la barre" loading="lazy" decoding="async"><figcaption>Lana fait le panda sur la barre</figcaption></figure>
+<h3><span class="time">03:05:00</span>Confessions autour du feu 🔥🗣️</h3>
+<p class="first">Le retour au camping se fait passablement éméché. Lana en profite pour laisser un message vocal salé à Love à propos de l'épisode du canapé. Ash arrive en pestant contre un club « sans aucune baby », Phoebe se présente comme agente de sécurité au DOJ, et Brasko se confie longuement sur son mariage raté et sur la raison pour laquelle il a trompé sa femme. Douski, lui, raconte qu'il cherche sa mère biologique. Épuisée, Lana pique du nez pendant les récits.</p>
+<figure><img src="images/v2949324109_031607_3de308_0.jpg" alt="Lana enregistre son vocal pour Love" loading="lazy" decoding="async"><figcaption>Lana enregistre son vocal pour Love</figcaption></figure>
+<h3><span class="time">03:38:00</span>Lil' Kitty et le chien de guerre 🐶🐱</h3>
+<p class="first">Lana s'éclipse à vélo pour aller dormir dans le Nord, mais Ash l'appelle, vexé qu'elle soit partie sans prévenir. Elle finit par avouer qu'elle n'a pas aimé le voir discuter avec Nyx, et il la rejoint aussitôt. S'ensuit une longue discussion : Lana dit qu'elle est « en phase d'observation » et qu'elle a peur qu'une histoire entre eux crée des embrouilles dans le groupe. Ash se décrit comme un chien loyal qui ne lâche jamais son os, et Lana révèle qu'elle a étudié les chiens et préfère les réactifs. Les deux finissent par admettre qu'ils commencent à vaciller. Avant de partir, Lana lui glisse que Brasko croit à une histoire entre Ash et Nyx, ce à quoi il répond que « la vision est ailleurs ». 👀</p>
+<figure class="tilt"><img src="images/v2949324109_035127_0e2c44_2.jpg" alt="Lana tourne à vélo face à Ash" loading="lazy" decoding="async"><figcaption>Lana tourne à vélo face à Ash</figcaption></figure>
+<h3><span class="time">04:06:00</span>Au lit, enfin 🛋️😴</h3>
+<p class="first">De retour chez elle, Lana installe un petit canapé et cherche son pyjama en tombant de fatigue. Après une journée faite de braquages ratés, de flics détestés et de sous-entendus avec Ash, Lil' Kitty peut enfin aller dormir.</p>
+<figure><img src="images/v2949324109_040656_382086_4.jpg" alt="Lana installe son nouveau canapé" loading="lazy" decoding="async"><figcaption>Lana installe son nouveau canapé</figcaption></figure>
+<div class="orn end">❦</div>
+</section>
+<section class="src-episode" data-label="Épisode 6" data-name="Samedi chill" data-running="Épisode 6 — Samedi chill">
+<header class="ep-head"><div class="ep-kicker">Épisode 6 · 05/12/2026</div><h2>Samedi chill</h2><div class="orn">❦</div></header>
+<h3><span class="time">00:00:00</span>Réveil en pétard au quartier 😤🍋</h3>
+<p class="lettrine">Après une bonne nuit, Lana se réveille au quartier pleine d'énergie, mais prévient tout le monde qu'elle est « en pétard ». Elle commence donc la journée en cognant Juss, qu'elle n'arrive pas à faire tomber parce qu'il porte un gilet pare-balles. Elle lui en veut aussi de l'avoir terrifiée dans l'après-midi : elle a hurlé et l'a frappé par réflexe. Le groupe part ensuite avec Nyx et Ash acheter à boire. À la supérette, la vendeuse traite Lil' Kitty de « folle », et Lana s'emmêle les pinceaux au point de tomber deux fois devant le comptoir. En sortant, un homme les prend de haut, et Ash le menace sans détour. Le petit incident rappelle surtout au groupe qu'il n'a qu'une seule arme au quartier.</p>
+<figure><img src="images/v2950327158_001508_f47a2b_1.jpg" alt="Lana s&#x27;étale devant le comptoir de la supérette" loading="lazy" decoding="async"><figcaption>Lana s&#x27;étale devant le comptoir de la supérette</figcaption></figure>
+<h3><span class="time">00:19:00</span>L'ATM qui finit au poste 🚨🔪</h3>
+<p class="first">Pour faire rentrer un peu d'argent, le groupe s'attaque à un distributeur avec des pieds de biche, mais la machine se montre capricieuse. La police arrive pendant qu'ils s'acharnent dessus, et Ash insulte les agents au lieu de rester discret. Une course-poursuite s'engage, avec Whisper aux trousses de la voiture. Elle se termine face à des policiers armés et un chien. Ash sort alors son couteau et blesse un agent. Pendant que les autres se dispersent, Lana se cache en hauteur et se change avec un bandana. Ash finit embarqué.</p>
+<figure class="tilt"><img src="images/v2950327158_002841_d6d647_0.jpg" alt="Le policier sort son arme face au groupe" loading="lazy" decoding="async"><figcaption>Le policier sort son arme face au groupe</figcaption></figure>
+<h3><span class="time">00:31:00</span>Un pied de biche en carton 🤦‍♀️🚗</h3>
+<p class="first">Lana parvient à redescendre et retrouve les autres derrière le coiffeur. Le groupe n'a plus de voiture, et elle tente d'en voler une avec son pied de biche, qui se casse instantanément. Ils rentrent donc au quartier chercher des kits de crochetage et des disqueuses. Commence alors une longue chasse à la voiture : les parkings sont vides, le concessionnaire est fermé, et ils finissent par se contenter d'un modèle trouvé au hasard. Pendant que Nyx file chez le coiffeur, Lana fait ses virements pour payer les loyers de la cave et des entrepôts.</p>
+<figure><img src="images/v2950327158_003514_6b91a1_2.jpg" alt="Le pied de biche de Lana casse net" loading="lazy" decoding="async"><figcaption>Le pied de biche de Lana casse net</figcaption></figure>
+<h3><span class="time">00:48:00</span>Conteneurs et otages au port ⚓😱</h3>
+<p class="first">Avec les policiers occupés ailleurs, Lana et Juss filent au port faire les conteneurs. Elle boucle toute une rangée, très fière d'elle, même si elle meurt d'envie d'aller aux toilettes. Une bande débarque alors et prend Lana en otage pour se venger d'un braquage visant l'un des leurs. Ils la fouillent et lui posent tant de questions qu'elle panique. Comme chaque camp détient finalement des gars de l'autre, un échange s'organise. La discussion devient étonnamment cordiale, personne ne repart avec rien, et Lana conclut qu'elle les « aime bien finalement », Laggy en tête.</p>
+<figure class="tilt"><img src="images/v2950327158_010244_c7a49c_3.jpg" alt="Lana fouillée par la bande au port" loading="lazy" decoding="async"><figcaption>Lana fouillée par la bande au port</figcaption></figure>
+<h3><span class="time">01:09:00</span>Abandonnée, puis recousue 🩺🧵</h3>
+<p class="first">Ash sort enfin. Lana veut déposer son matériel à son entrepôt, mais en ressortant elle découvre que les autres sont partis sans elle, ce qui l'agace sérieusement. Elle continue à vélo et cale avec Junior des boostings à minuit, sur une devise de circonstance : « pas de romance, que de la délinquance ». Elle file ensuite à l'hôpital pour son check-up. La docteure Naya lui retire ses points de suture et lui pose une crème cicatrisante. Naya lui rappelle aussi qu'elles n'ont jamais fait le date prévu.</p>
+<figure><img src="images/v2950327158_013036_540f63_1.jpg" alt="Naya retire les points de suture de Lana" loading="lazy" decoding="async"><figcaption>Naya retire les points de suture de Lana</figcaption></figure>
+<h3><span class="time">01:35:00</span>Bagarre à la sortie de l'hôpital 🥊💥</h3>
+<p class="first">À peine sortie de son rendez-vous, Lana se fait chambrer par un Latino et lui répond sèchement. La situation dégénère en bagarre en plein hôpital. Lil' Kitty met le garçon au tapis, mais une fille au visage couvert de tatouages la cloue au sol à son tour. Une fois remise, Lana raconte l'histoire au groupe et assure qu'elle a « réglé ses comptes ».</p>
+<figure class="tilt"><img src="images/v2950327158_013645_2c3f22_2.jpg" alt="Lana se bat devant l&#x27;hôpital" loading="lazy" decoding="async"><figcaption>Lana se bat devant l&#x27;hôpital</figcaption></figure>
+<h3><span class="time">01:45:00</span>Love déclare la guerre 📞🔥</h3>
+<p class="first">Lana appelle Love pour lui reprocher d'avoir dormi les fesses à l'air sur le canapé familial, et elle lui interdit de remettre les pieds à la maison. Love réplique en l'accusant de faire des crises de jalousie pour son propre cousin et de « consanguinité », puis lui envoie un message encore plus cru. Lana est hors d'elle. D'après elle, Love et sa sœur Harley répandent de fausses rumeurs sur elle. Elle jure de lui faire payer, mais Love l'a déjà bloquée.</p>
+<h3><span class="time">01:51:00</span>On a trouvé le QG des Redline 🗝️🔫</h3>
+<p class="first">Au port, une partie du groupe est poursuivie par la police. Les autres montent alors un plan mule pour récupérer le butin des conteneurs. En chemin, ils repèrent un garage qu'ils prennent pour un entrepôt et y entrent. C'est en réalité le QG des Redline, où plusieurs membres dorment. Pendant que les garçons fouillent, Lana garde les jumeaux Fallon et Maverick sous la menace d'un couteau. L'échange tourne vite à la discussion : elle leur explique qu'elle n'a « ni mec, ni chat, ni chien, rien à perdre » et leur raconte ses déboires avec Love. Le butin compte trois Glocks, environ 3 000 $, du PCP et des munitions. Lana jubile : « On est riches ! »</p>
+<figure><img src="images/v2950327158_020305_8852d0_0.jpg" alt="Lana garde Fallon et Maverick au couteau" loading="lazy" decoding="async"><figcaption>Lana garde Fallon et Maverick au couteau</figcaption></figure>
+<h3><span class="time">02:31:00</span>La traque de Love vire au crash 🚗💢</h3>
+<p class="first">Une fois le butin rangé dans la cave, Lana part à la recherche de Love, qu'on a repérée avec Harley près de la fête foraine. Le groupe planque longtemps puis tente de bloquer leur voiture. Le plan tourne au fiasco : Harley fonce sans freiner, et dans la confusion le groupe percute une voiture de police. Les policiers leur laissent 500 $ pour les réparations. Lana termine à l'hôpital avec une douleur au cou, et elle en profite pour montrer ses nouvelles tenues violettes à l'infirmière, qui adore.</p>
+<figure class="tilt"><img src="images/v2950327158_024310_0e59b3_0.jpg" alt="Le blocage raté contre la voiture de Harley" loading="lazy" decoding="async"><figcaption>Le blocage raté contre la voiture de Harley</figcaption></figure>
+<h3><span class="time">03:13:00</span>Les Redline viennent réclamer leurs Glocks 🤝🔫</h3>
+<p class="first">Les Redline débarquent au quartier pour récupérer leurs armes. Le groupe se réunit en aparté, et Lana pousse pour un compromis : rendre deux Glocks et en garder un, parce que ses adversaires « ont baissé leur garde ». La négociation est longue et tendue, mais l'accord se fait sur cette base et chacun repart en faisant table rase. Le groupe garde donc un Glock, 15 doses de PCP et des munitions. Lana reste pourtant inquiète des représailles, et tout le monde convient que les Redline ne doivent jamais apprendre qu'ils ont affaire à des « petits ».</p>
+<figure><img src="images/v2950327158_031317_5038db_0.jpg" alt="Les Redline arrivent au quartier" loading="lazy" decoding="async"><figcaption>Les Redline arrivent au quartier</figcaption></figure>
+<h3><span class="time">03:30:00</span>Boosting et confidences de voiture 🚙💭</h3>
+<p class="first">Brascko arrive en peignoir et complètement ivre. Le groupe met ensuite l'argent à l'abri dans l'entrepôt de Lana, puis elle lance son premier boosting. La voiture visée est saisie par la police avant même qu'elle arrive, et Lana subit un contrôle d'identité. Sur la route, Junior la pousse à se confier. Elle finit par admettre qu'il y a « quelque chose » avec Ash, sans être sûre d'elle. Junior lui conseille de lui laisser une chance, puis glisse que sinon, elle peut lui en laisser une à lui. 👀</p>
+<figure class="tilt"><img src="images/v2950327158_034820_d8f9f2_1.jpg" alt="Contrôle de police pendant le boosting" loading="lazy" decoding="async"><figcaption>Contrôle de police pendant le boosting</figcaption></figure>
+<h3><span class="time">04:00:00</span>Coincée dans un grillage, appelée en prison 🚧📞</h3>
+<p class="first">Les boostings s'enchaînent. Paniquée par une sirène, Lana se coince bêtement dans un grillage, mais elle livre finalement la voiture pour 1 300 $, puis une autre pour 800 $. Entre deux livraisons, le groupe débat de la meilleure composition de tacos, et Lana remarque à voix haute qu'Ash a appelé Nyx en sortant de prison, pas elle. Ash finit par appeler depuis Bolingbroke : il a tiré sur un policier et écope de 13 000 $ d'amende. Lana lui avoue à demi-mot que « tous les mecs ne sont peut-être pas des bâtards ». Ash répond que leur « on se doit rien » mérite d'être rediscuté.</p>
+<figure><img src="images/v2950327158_040139_0d8de8_1.jpg" alt="La voiture de Lana coincée contre le grillage" loading="lazy" decoding="async"><figcaption>La voiture de Lana coincée contre le grillage</figcaption></figure>
+<h3><span class="time">04:33:00</span>La Buffalo du vendeur 🛒🤭</h3>
+<p class="first">Lana veut vendre leur butin au pawn shop de Roxwood et appelle pour demander s'ils ont une éponge, dont elle a besoin pour effacer un tag. L'employé se plaint qu'on vient de lui voler sa Buffalo noire, et Lana réalise que c'est précisément la voiture qu'ils conduisent. Elle se brouille au passage avec Juss, qui enchaîne les remarques déplacées. Sur la route, un accident laisse la Buffalo fumante. La vente rapporte 4 000 $, répartis entre 2 000 $ pour le groupe et 1 000 $ chacun. Lana perd ensuite ses tickets à gratter, puis un dépanneur répare la voiture en bord de route.</p>
+<figure class="tilt"><img src="images/v2950327158_044313_eb16d7_0.jpg" alt="La Buffalo fumante après l&#x27;accident" loading="lazy" decoding="async"><figcaption>La Buffalo fumante après l&#x27;accident</figcaption></figure>
+<h3><span class="time">05:04:00</span>Cache-cache et vérités entre cousines 💔👭</h3>
+<p class="first">Nyx appelle Lana juste pour lui dire « je t'aime », puis ne répond plus, et Lana panique au point de foncer à la maison. Après une partie de cache-cache, Nyx confie qu'elle a pardonné à son jumeau Brascko. Lana lui parle alors d'Ash. Nyx tombe des nues et révèle qu'Ash a dansé avec elle, lui a demandé un bisou sur la joue et lui a proposé « un date en cellule ». Il lui a aussi juré qu'il ne se passait rien avec sa cousine. Lana tranche immédiatement : « Il a tout niqué. » Les deux cousines se promettent qu'aucun mec ne les divisera.</p>
+<figure><img src="images/v2950327158_051034_f11896_6.jpg" alt="Lana cherche Nyx dans la maison" loading="lazy" decoding="async"><figcaption>Lana cherche Nyx dans la maison</figcaption></figure>
+<h3><span class="time">05:21:00</span>Délire de snaps et bisous de fin 📸😘</h3>
+<p class="first">Lana met Junior au courant et, dans son élan, l'appelle Juss par erreur. Tout le monde la charrie sur ce lapsus. Junior rappelle que sa « tarte aux pommes est toujours accessible », mais Lana préfère chercher un mec tranquille ailleurs. La nuit se termine dans un grand délire de snaps et de chansons, pendant que les garçons se baladent tout nus dans la maison. Lana emprunte enfin une éponge pour effacer son tag et montre fièrement la pièce secrète cachée dans sa chambre. Après une distribution générale de bisous et un « bonne nuit » à Nyx, Lana referme cette journée de braquages, de règlements de comptes et de cœur déçu.</p>
+<figure class="tilt"><img src="images/v2950327158_054615_20760b_2.jpg" alt="Lana dévoile sa chambre secrète" loading="lazy" decoding="async"><figcaption>Lana dévoile sa chambre secrète</figcaption></figure>
+<div class="orn end">❦</div>
+</section>
+<section class="src-episode" data-label="Épisode 7" data-name="Lil&#x27; Kitty devient une gangster" data-running="Épisode 7 — Lil&#x27; Kitty devient une gangster">
+<header class="ep-head"><div class="ep-kicker">Épisode 7 · 06/12/2026</div><h2>Lil&#x27; Kitty devient une gangster</h2><div class="orn">❦</div></header>
+<h3><span class="time">00:13:00</span>Nouveau look, premier ATM 👓💸</h3>
+<p class="lettrine">La journée commence au quartier, où le groupe se remémore son coup de la veille : il a découvert le QG d'une famille rivale et lui a pris une vingtaine d'armes. Lana, elle, montre fièrement la nouvelle tenue que Marlo lui a composée, petites lunettes comprises. Puisqu'elle a trouvé un pied de biche dans une voiture, elle part braquer un ATM. Les liasses sont maigres, et Lana conclut qu'ils ne vont pas devenir riches. En chemin, surprise : Maverick, l'homme qu'ils ont braqué la veille, lui écrit sur Tinder. Lana hésite à jouer le jeu pour l'amadouer, mais ses complices lui rappellent qu'il a plus de moyens qu'eux. Une sirène retentit alors, et la fuite commence.</p>
+<figure><img src="images/v2951361605_001824_b98531_6.jpg" alt="Lana force l&#x27;ATM au pied de biche" loading="lazy" decoding="async"><figcaption>Lana force l&#x27;ATM au pied de biche</figcaption></figure>
+<h3><span class="time">00:24:00</span>La voiture fume, Max débarque 🔧😂</h3>
+<p class="first">La police pousse leur voiture jusqu'à ce qu'elle se mette à fumer, si bien que le groupe se réfugie au quartier et appelle le Benny's. C'est Max qui arrive pour les réparations, et Lana s'en donne à cœur joie. Elle lui rappelle l'époque des conteneurs de 21h30, se moque de sa « vie rangée » et lui réclame son numéro. Max se venge à sa manière : c'est elle qui paie la facture. Un peu plus tard, il la rappelle même pour lui demander d'arrêter ses bêtises.</p>
+<figure class="tilt"><img src="images/v2951361605_003030_d89966_2.jpg" alt="Max répare la voiture au quartier" loading="lazy" decoding="async"><figcaption>Max répare la voiture au quartier</figcaption></figure>
+<h3><span class="time">00:40:00</span>Une coiffure qui passe sous le bonnet 💇‍♀️🧢</h3>
+<p class="first">Assoiffée, Lana file acheter des boissons et croise Gargamel, qui l'appelle « la Chouana » et cherche des excuses pour une histoire de cousine. Elle passe ensuite chez le coiffeur, où Juss se moque de ses lunettes d'« intello ». Son problème est très concret : ses cheveux réagissent mal sous les bonnets. Après plusieurs essais, elle opte pour des tresses « sortie d'usine » qui tiennent enfin sous le bonnet. Elle quitte le salon soulagée, avec quelques palettes achetées au passage.</p>
+<figure><img src="images/v2951361605_004950_8be614_0.jpg" alt="Lana teste ses nouvelles tresses avec le bonnet" loading="lazy" decoding="async"><figcaption>Lana teste ses nouvelles tresses avec le bonnet</figcaption></figure>
+<h3><span class="time">00:51:00</span>Réunion au sommet 🔫🤝</h3>
+<p class="first">Le groupe rencontre ensuite son fournisseur d'armes. Faute d'alliages, seuls les Vintage à 7 000 $ et les P2R à 5 000 $ sont disponibles, alors ils réservent deux Vintage. En échange, ils indiquent l'emplacement de la maison braquée la veille, près de la fonderie, en précisant que ses occupants sont fauchés. Une discussion s'engage ensuite sur le terrain de drogue tenu par les LS13. Ash veut aller les « baiser en boucle », mais un des grands calme le jeu : avec leur part de 90-10 sur l'or, les braquages rapportent bien plus. Le groupe vient d'ailleurs de toucher 128 000 $.</p>
+<figure class="tilt"><img src="images/v2951361605_005410_2814f6_0.jpg" alt="Négociation des armes avec le fournisseur" loading="lazy" decoding="async"><figcaption>Négociation des armes avec le fournisseur</figcaption></figure>
+<h3><span class="time">01:11:00</span>Les supérettes, ça paie 🏪💵</h3>
+<p class="first">Lana enchaîne avec Ash et Juss. Une Argento les suit un moment, et leur tentative de carjacking tourne court. Juss se retrouve ensuite à se battre à mains nues contre une fille, sous les encouragements de Lana et la honte d'Ash. Lana, elle, n'a qu'une obsession : retrouver Love, qui a insulté sa famille. Pour se changer les idées, elle braque sa première supérette et en ressort avec plus de 2 000 $. Elle repart avec 4 000 $ en poche et une conclusion simple : les supérettes, c'est rentable.</p>
+<figure><img src="images/v2951361605_012320_faee46_0.jpg" alt="Juss se bat sous les encouragements de Lana" loading="lazy" decoding="async"><figcaption>Juss se bat sous les encouragements de Lana</figcaption></figure>
+<h3><span class="time">01:42:00</span>Otages des BPN 🚐🙈</h3>
+<p class="first">Juste après la supérette, Lana, Juss et Ash sont pris en otage par les BPN, qui veulent braquer une banque. Entassés à l'arrière avec d'autres otages, dont Barry, un Canadien qui aimerait reprendre le salon de tatouage, et Bruce, le pilote qui se prend pour Batman, ils attendent très longtemps. Pour passer le temps, Lana chante « qu'est-ce qu'on est serrés au fond de cette boîte », parle séries et échange des piques avec Ash. Les autres otages y voient aussitôt une « tension sexuelle ».</p>
+<figure class="tilt"><img src="images/v2951361605_015212_b84af8_0.jpg" alt="Les otages entassés à l&#x27;arrière du van" loading="lazy" decoding="async"><figcaption>Les otages entassés à l&#x27;arrière du van</figcaption></figure>
+<h3><span class="time">02:14:00</span>Règlement de comptes dans la banque 🏦🐍</h3>
+<p class="first">Assis sur les canapés de la banque de Roxwood, Ash et Lana crèvent l'abcès devant les autres otages. Nyx a tout raconté à sa cousine : en prison, Ash a dansé avec elle et lui a demandé un bisou sur la joue. Or la veille, Lana venait justement d'appeler Ash pour lui dire qu'ils pourraient peut-être tenter quelque chose. Blessée, elle n'a plus envie de lui faire confiance. Ash jure que ce n'était qu'une blague et traite Nyx de vipère, mais Lana défend sa cousine : jamais elle ne se brouillera avec elle pour un garçon.</p>
+<figure><img src="images/v2951361605_022120_41ce20_1.jpg" alt="Ash et Lana s&#x27;expliquent dans la banque" loading="lazy" decoding="async"><figcaption>Ash et Lana s&#x27;expliquent dans la banque</figcaption></figure>
+<h3><span class="time">02:30:00</span>Libérée… mais pas tranquille 🚓🔫</h3>
+<p class="first">À la sortie, un policier la palpe et lui adresse un avertissement : au-dessus de 2 000 $ sur soi, l'argent est saisi. À peine libre, Lana reçoit de mauvaises nouvelles. Omar réclame 2 000 $ à chacun, et Nyx a été prise en otage par les Redline, qui exigent la restitution d'un Glock volé la veille. Lana crochète une voiture, mettant un temps fou à y parvenir, puis redescend vers le sud en vidant son sac à Juss sur l'histoire avec Ash. Le Glock reste introuvable. Plus tard, Ash s'excuse auprès d'elle et lui propose d'en parler calmement.</p>
+<figure class="tilt"><img src="images/v2951361605_023720_e8f6c2_0.jpg" alt="Le crochetage le plus long de sa vie" loading="lazy" decoding="async"><figcaption>Le crochetage le plus long de sa vie</figcaption></figure>
+<h3><span class="time">02:59:00</span>Boosting et vengeance contre Love 🚗📞</h3>
+<p class="first">Lana accompagne ensuite Ash en boosting, mais elle a toujours Love en tête. Elle lit à Ash le message humiliant que celle-ci lui a envoyé, qui vise son propre cousin, et elle bout de rage. Elle tente même de joindre une policière depuis une cabine pour obtenir des informations, sans succès. Entre-temps, elle se cogne la tête contre la vitre, et une migraine tenace s'installe. De retour au quartier, elle retrouve Max et lui propose une fois de plus de venir s'installer chez eux.</p>
+<figure><img src="images/v2951361605_030210_41ef90_1.jpg" alt="Boosting dans la nuit avec Ash" loading="lazy" decoding="async"><figcaption>Boosting dans la nuit avec Ash</figcaption></figure>
+<h3><span class="time">03:34:00</span>Une soirée à cran 😤🏥</h3>
+<p class="first">Après un incident bizarre qui l'a laissée coincée, Lana se présente à l'hôpital et doit patienter très longtemps, faute de médecins. Gargamel en profite pour lui adresser des « promesses » peu rassurantes. Personne n'étant disponible, elle tente les conteneurs en solo, mais le port est trop surveillé. Au quartier, la tension explose : le groupe se dispute pour savoir s'il faut braquer une banque, et les insultes fusent dans tous les sens. Lana essaie de calmer tout le monde, puis s'éloigne, vexée de prendre des remarques alors qu'elle s'est débrouillée seule.</p>
+<figure class="tilt"><img src="images/v2951361605_040920_0ca96c_0.jpg" alt="Dispute générale au quartier" loading="lazy" decoding="async"><figcaption>Dispute générale au quartier</figcaption></figure>
+<h3><span class="time">04:16:00</span>Nyx K.O. 🩸🚑</h3>
+<p class="first">Lana s'absente cinq minutes, et Nyx l'appelle en panique. À son arrivée, sa cousine est inconsciente : Graham lui a donné un coup de crosse sans le vouloir. Lana la conduit à l'hôpital en suivant au téléphone les consignes des secours, et parvient même à la cogner contre un mur en chemin. Pendant l'opération, Marlo la drague ouvertement. Lana refuse poliment : elle n'a plus confiance en les hommes. Elle se sent aussi encore une fois mise de côté par le groupe.</p>
+<figure><img src="images/v2951361605_041800_2c0380_2.jpg" alt="Lana transporte Nyx inconsciente" loading="lazy" decoding="async"><figcaption>Lana transporte Nyx inconsciente</figcaption></figure>
+<h3><span class="time">04:30:00</span>Coups de feu et incendie 🔥🧯</h3>
+<p class="first">En reprenant le boosting, Lana réconcilie au téléphone Brascko et Junior. Nyx, sortie de l'hôpital et complètement shootée, lui fait croire à ses adieux avant d'éclater de rire. Le calme ne dure pas : les BPN ouvrent le feu près du quartier. Peu après, un incendie se déclare dans la maison, et Nyx, en pleine commotion cérébrale, verse de l'alcool sur les flammes. Il faut l'intervention d'un passant avec un extincteur pour sauver les murs.</p>
+<figure class="tilt"><img src="images/v2951361605_044830_c92584_5.jpg" alt="Nyx verse de l&#x27;alcool sur le feu" loading="lazy" decoding="async"><figcaption>Nyx verse de l&#x27;alcool sur le feu</figcaption></figure>
+<h3><span class="time">04:57:00</span>Le flic, le chargeur et le flip reset 🔪🚔</h3>
+<p class="first">Lors d'un contrôle, le groupe découvre que la voiture d'Ash n'a pas ses papiers. Brascko, Ash, Juss et Lana embarquent alors l'agent 129, et Lana, à visage découvert, lui place un couteau sous la gorge. Ils le forcent à vider son chargeur sur le quartier des BPN, puis le relâchent après une négociation pleine de danses et de raps. La fuite tourne court : Brascko tente un saut depuis une passerelle, et la voiture finit sur le toit. Lana pleure de rire. Par hasard, la policière sur place n'est autre qu'Elise, la cousine d'Ash.</p>
+<figure><img src="images/v2951361605_052040_f75ef5_0.jpg" alt="La voiture retournée après le saut" loading="lazy" decoding="async"><figcaption>La voiture retournée après le saut</figcaption></figure>
+<h3><span class="time">05:30:00</span>Procès express au poste ⚖️👣</h3>
+<p class="first">Arrêtés, Lana et Brascko se font lire leurs droits par un rookie. En cellule, Lana confie à son cousin que la dernière personne qu'elle a aimée a tué son père. Le procureur G réclame d'abord 50 000 $ chacun, puis évoque une prison guatémaltèque. Face à lui, Maître Bowie défend les deux cousins, tandis que Lana joue les victimes terrifiées, fait une crise de panique et propose même de vendre ses pieds. Finalement, ils devront nettoyer tout le DOJ le lendemain. Brascko paie 1 700 $, et Lana seulement 850 $ grâce à sa proposition.</p>
+<figure class="tilt"><img src="images/v2951361605_060110_f9af8b_0.jpg" alt="Le procureur réclame 50 000 $" loading="lazy" decoding="async"><figcaption>Le procureur réclame 50 000 $</figcaption></figure>
+<h3><span class="time">06:28:00</span>Une vraie discussion et un vrai bisou 💬😘</h3>
+<p class="first">À sa sortie, Lana retrouve Ash pour leur grande discussion. Ash lui reproche d'avoir raconté leur histoire à tout le quartier et lui assure être resté sage avec une procureure qui le draguait. Lana lui parle de son père et de sa peur de faire confiance. Ash lui demande simplement de se laisser guider, sans pression. Plus tard, au quartier, Brascko donne sa bénédiction à Ash, à condition qu'il respecte sa cousine. Avant de partir dormir, Ash réclame un bisou sur la joue « non amical », et Lana le lui accorde. Elle rejoint enfin sa chambre, entre amendes, cousins blessés et cœur qui recommence doucement à battre.</p>
+<figure><img src="images/v2951361605_074024_8de987_2.jpg" alt="Le bisou « non amical » à Ash" loading="lazy" decoding="async"><figcaption>Le bisou « non amical » à Ash</figcaption></figure>
+<div class="orn end">❦</div>
+</section>
 </div>
 <script>/* Livre : découpe le contenu (#src) en pages à la taille de l'écran, puis monte un livre
    dont on tourne les pages (double page sur grand écran, simple page sur mobile). */
@@ -650,11 +817,38 @@ body.theme-lana { --emblem: url("data:image/webp;base64,UklGRgA7AgBXRUJQVlA4WAoA
     if (spread) faces.push(page("endpaper"));
     faces.push(page("titlepage", tpl("tpl-title")));
     if (spread) faces.push(page("plain"));
-    tocFace = faces.length;
-    const toc = page("toc", '<h2>Sommaire</h2><div class="orn">❦</div><ol></ol>');
-    faces.push(toc);
-
+    // Sommaire : une ligne par section (« Épisode 1  Titre ……… page »), sur autant de pages que
+    // nécessaire quand il y a beaucoup d'épisodes. Les numéros de page sont remplis à la fin.
     const episodes = [...src.querySelectorAll(".src-episode")];
+    tocFace = faces.length;
+    const tocLinks = [];
+    const tocPage = (first) => {
+      const p = page(first ? "toc" : "toc toc-more", first ? '<h2>Sommaire</h2><div class="orn">❦</div><ol></ol>' : "<ol></ol>");
+      measure.appendChild(p);
+      faces.push(p);
+      return p;
+    };
+    let tocP = tocPage(true);
+    for (const ep of episodes) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#";
+      a.innerHTML = '<span class="toc-label"></span><span class="toc-name"></span><span class="toc-dots"></span><span class="toc-num">000</span>';
+      a.querySelector(".toc-label").textContent = ep.dataset.label || ep.dataset.name || "";
+      a.querySelector(".toc-name").textContent = ep.dataset.label ? ep.dataset.name || "" : "";
+      li.appendChild(a);
+      tocLinks.push(a);
+      let ol = tocP.querySelector("ol");
+      ol.appendChild(li);
+      // Déborde dans la marge du bas ? (scrollHeight ne compte pas cette marge : on mesure la ligne)
+      const limit = tocP.getBoundingClientRect().bottom - parseFloat(getComputedStyle(tocP).paddingBottom);
+      if (li.getBoundingClientRect().bottom > limit + 1 && ol.children.length > 1) {
+        ol.removeChild(li);
+        tocP = tocPage(false); // la suite du sommaire sur la page suivante
+        tocP.querySelector("ol").appendChild(li);
+      }
+    }
+
     const starts = [];
     let body = null, running = "";
     const open = () => {
@@ -672,8 +866,10 @@ body.theme-lana { --emblem: url("data:image/webp;base64,UklGRgA7AgBXRUJQVlA4WAoA
       starts.push(faces.length - 1);
       const queue = [...ep.children].map((n) => n.cloneNode(true));
       let guard = 0;
+      let group = null; // page des personnages : groupe en cours, répété « (suite) » sur la page suivante
       while (queue.length && guard++ < 5000) {
         const block = queue.shift();
+        if (block.classList.contains("cast-grp") && !block.classList.contains("suite")) group = block;
         body.appendChild(block);
         if (fits(body)) continue;
         body.removeChild(block);
@@ -687,6 +883,12 @@ body.theme-lana { --emblem: url("data:image/webp;base64,UklGRgA7AgBXRUJQVlA4WAoA
         const last = body.lastElementChild;
         if (last && last.tagName === "H3" && body.children.length > 1) { body.removeChild(last); carry.unshift(last); }
         queue.unshift(...carry);
+        if (group && queue[0].classList.contains("cast-card")) {
+          const suite = group.cloneNode(true);
+          suite.classList.add("suite");
+          suite.textContent = group.textContent + " (suite)";
+          queue.unshift(suite);
+        }
         open();
       }
     }
@@ -703,17 +905,9 @@ body.theme-lana { --emblem: url("data:image/webp;base64,UklGRgA7AgBXRUJQVlA4WAoA
     faces.forEach((f) => {
       if (f.classList.contains("content")) { n += 1; f.dataset.folio = n; f.querySelector(".folio").textContent = n; }
     });
-    const ol = toc.querySelector("ol");
-    episodes.forEach((ep, k) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = "#"; a.dataset.face = starts[k];
-      a.innerHTML = '<span class="toc-label"></span><span class="toc-name"></span><span class="toc-dots"></span><span class="toc-num"></span>';
-      a.querySelector(".toc-label").textContent = ep.dataset.label || "";
-      a.querySelector(".toc-name").textContent = ep.dataset.name || "";
+    tocLinks.forEach((a, k) => {
+      a.dataset.face = starts[k];
       a.querySelector(".toc-num").textContent = faces[starts[k]].dataset.folio || "";
-      li.appendChild(a);
-      ol.appendChild(li);
     });
   }
 
